@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La Jungle · votre app</title>
+<link rel="icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  ============ À MODIFIER FACILEMENT ============
+  Prix, calcul et contact : cherchez « MODIFIER ICI ».
+  À l'écran : site animé (une section = une diapo). Pour le PDF : double-clic sur « faire-le-pdf.command ».
+-->
+<style>
+@page{size:1280px 720px;margin:0}
+/* DA La Jungle (comme l'app et le site) : lion géométrique néon cyan, halo rouge-orangé des affiches, feuillage sombre, lasers, LED, confettis */
+:root{--bg:#07100c;--card:#0d1b14;--line:#1f3a2d;--txt:#eef6f1;--mut:#93ab9d;--a:#1fe8c6;--a-d:#0b6e5f;--a2:#ff8a3d;--or:#ffc24a;
+  --fd:'Unbounded',Impact,sans-serif;--fb:'Poppins',system-ui,sans-serif;--glow:0 0 22px rgba(31,232,198,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+html,body{background:var(--bg);color:var(--txt);font:400 19px/1.5 var(--fb);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{overflow-x:hidden}
+a{color:inherit}
+img{display:block}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:22px;padding:10px 32px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .4s}
+nav.on{transform:none}
+nav .brand{display:flex;align-items:center;gap:10px;font:800 16px var(--fd)}
+nav .brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px var(--a),0 0 14px rgba(31,232,198,.6)}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:500}
+nav .links a{text-decoration:none;color:var(--mut)}nav .links a:hover{color:var(--txt)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--a);box-shadow:var(--glow);z-index:21}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;background:var(--a);color:#04211a;font:800 14px var(--fd);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;box-shadow:var(--glow);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(31,232,198,.9)}
+.btn.ghost{background:transparent;border:1.5px solid var(--a2);color:var(--a2);box-shadow:none}.btn.ghost::after{display:none}
+.btn.sm{padding:10px 18px;font-size:12px}
+#fab{display:none}
+
+/* Sections = diapos */
+.s{min-height:100vh;padding:84px max(80px,calc(50vw - 560px)) 64px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(700px 480px at 100% 0%,rgba(255,90,31,.18),rgba(255,90,31,0) 70%),var(--bg)}
+.s:nth-of-type(even){background:radial-gradient(700px 480px at 0% 100%,rgba(31,232,198,.12),rgba(31,232,198,0) 70%),var(--bg)}
+.k{font:700 12px var(--fd);letter-spacing:.24em;text-transform:uppercase;color:var(--a2);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.k::before{content:"";width:22px;height:3px;background:var(--a);box-shadow:var(--glow)}
+h1{font:800 50px/1.08 var(--fd);text-transform:uppercase}
+h2{font:800 36px/1.12 var(--fd);text-transform:uppercase;max-width:1050px}
+.sc{color:var(--a);text-shadow:var(--glow)}
+.neon{animation:flk 6s infinite}
+@keyframes flk{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.45}}
+.lead{font-size:21px;color:var(--mut);margin-top:18px;max-width:760px}
+.foot{position:absolute;left:max(80px,calc(50vw - 560px));bottom:22px;font-size:13px;color:var(--mut);max-width:900px}
+.num{position:absolute;right:40px;bottom:22px;font:700 13px var(--fd);color:var(--mut);letter-spacing:.1em}
+body{counter-reset:slide}.s{counter-increment:slide}.num::after{content:counter(slide,decimal-leading-zero)}
+.grid{display:grid;gap:18px;margin-top:34px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--a);transform:translateY(-3px)}
+.card b{display:block;font:800 15px/1.25 var(--fd);text-transform:uppercase;margin:8px 0 6px}
+.card p{color:var(--mut);font-size:16px;line-height:1.45}
+.ico{font-size:28px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.grid>.rv:nth-child(2),.phones>.rv:nth-child(2){transition-delay:.1s}.grid>.rv:nth-child(3),.phones>.rv:nth-child(3){transition-delay:.2s}
+.grid>.rv:nth-child(4),.phones>.rv:nth-child(4){transition-delay:.3s}.grid>.rv:nth-child(5),.phones>.rv:nth-child(5){transition-delay:.4s}
+.grid>.rv:nth-child(6){transition-delay:.5s}.grid>.rv:nth-child(7){transition-delay:.6s}.grid>.rv:nth-child(8){transition-delay:.7s}
+
+/* Lasers, LED, confettis */
+.lasers{position:absolute;left:-40%;right:-40%;top:-10%;height:150%;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.65;transform-origin:50% 0;
+  background:conic-gradient(from 180deg at 50% 0%,transparent 0 148deg,rgba(31,232,198,.36) 152deg,transparent 156deg 166deg,rgba(255,138,61,.3) 170deg,transparent 174deg 186deg,rgba(31,232,198,.36) 190deg,transparent 194deg 204deg,rgba(255,194,74,.26) 208deg,transparent 212deg);
+  animation:sweep 5s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.led{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);animation:scan 6s linear infinite}
+@keyframes scan{to{background-position:0 240px}}
+.rain{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.rain i{position:absolute;top:-14px;width:8px;height:12px;border-radius:1px;opacity:.9;animation:drift linear infinite}
+@keyframes drift{to{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
+@keyframes roar{0%,100%{transform:scale(1);filter:drop-shadow(0 0 14px rgba(31,232,198,.55))}50%{transform:scale(1.04);filter:drop-shadow(0 0 34px rgba(31,232,198,1))}}
+@keyframes flick{0%{opacity:0}8%{opacity:1}12%{opacity:.15}16%{opacity:1}28%{opacity:.35}32%,100%{opacity:1}}
+
+/* Couverture */
+.cover{padding-top:90px;isolation:isolate;background:var(--bg)}
+.cover>.bg{position:absolute;inset:0;z-index:-3;background:url(photos-11.jpg) center 35%/cover;transform:scale(1.08);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.cover::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,16,12,.97) 0%,rgba(7,16,12,.82) 45%,rgba(120,40,8,.4) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:center}
+.hero .logo{width:190px;margin:0 0 18px -14px;animation:flick 1.5s steps(1) .2s both,roar 4s ease-in-out 1.8s infinite}
+.hero .cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.hero .since{margin-top:26px;font:600 13px var(--fb);letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+.badge{display:inline-block;background:#ffd400;color:#000;font:700 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:16px}
+.stage{position:relative;height:560px}
+.stage .phone{position:absolute;right:0;bottom:0;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+.phone{width:240px;aspect-ratio:500/1084;border-radius:34px;border:7px solid #13261c;background:#000;overflow:hidden;box-shadow:0 0 50px rgba(31,232,198,.25),0 20px 40px rgba(0,0,0,.5);flex:none}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone.lg{width:270px}
+.phones{display:flex;gap:22px;justify-content:center;margin-top:30px}
+.ph{text-align:center;flex:none}
+.ph .phone{width:190px;border-radius:28px;border-width:6px;transition:transform .35s,box-shadow .35s}
+.ph:hover .phone{transform:translateY(-10px) rotate(-1deg);box-shadow:0 0 60px rgba(31,232,198,.5)}
+.ph span{display:block;margin-top:12px;font:700 11px var(--fd);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.duo{display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center}
+.duo .phones{margin:0}
+
+ul.ok{list-style:none;margin-top:24px}
+ul.ok li{font-size:19px;margin-bottom:14px;padding-left:40px;position:relative}
+ul.ok li::before{content:"";position:absolute;left:0;top:5px;width:22px;height:22px;border-radius:50%;border:2px solid var(--a);background:radial-gradient(circle,var(--a) 0 4px,transparent 5px)}
+ul.ok b{color:var(--a2);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.stats b{display:block;font:800 42px/1 var(--fd);color:var(--a);text-shadow:var(--glow)}
+.stats span{font-size:15px;color:var(--mut)}
+.strip{display:flex;gap:8px;margin:28px calc(-1 * max(80px,calc(50vw - 560px))) 0;padding:0 max(80px,calc(50vw - 560px))}
+.strip img{flex:1;min-width:0;height:190px;object-fit:cover;border-radius:10px;filter:saturate(1.1)}
+.marquee{margin:26px calc(-1 * max(80px,calc(50vw - 560px))) 0;overflow:hidden;border-block:1px solid var(--line);padding:12px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 34s linear infinite;font:800 18px var(--fd);text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.marquee em{font-style:normal;color:var(--a);margin:0 18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.try{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:28px;font-size:16px;color:var(--mut)}
+.try img{width:54px;filter:drop-shadow(0 0 10px rgba(31,232,198,.7))}
+
+.admin{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 26px;font-size:16px;width:470px}
+.admin h4{font:800 16px var(--fd);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.admin h4 img{width:34px;height:34px;border-radius:50%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+.row:last-child{border:0}
+.row em{font-style:normal;color:var(--mut);font-size:13px;display:block}
+.pill{border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.r{background:var(--a);border-color:var(--a);color:#04211a}
+
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+.vs h3{font:800 19px var(--fd);text-transform:uppercase;margin-bottom:16px}
+.vs ul{list-style:none}
+.vs li{font-size:18px;margin-bottom:12px;padding-left:32px;position:relative}
+.vs li::before{position:absolute;left:0;top:0;font-weight:700}
+.vs .no li{color:var(--mut)}.vs .no li::before{content:"✕";color:#3e5a4d}
+.vs .yes{border-color:var(--a-d);background:radial-gradient(90% 120% at 100% 100%,rgba(31,232,198,.22),rgba(31,232,198,0) 60%),var(--card)}
+.vs .yes h3{color:var(--a)}.vs .yes li::before{content:"✓";color:var(--a)}
+
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.sl{margin-bottom:20px}
+.sl label{display:flex;justify-content:space-between;font-size:17px;margin-bottom:8px}
+.sl label b{font:800 20px var(--fd);color:var(--a2)}
+input[type=range]{width:100%;accent-color:var(--a);height:24px;cursor:pointer}
+.res{border:1px solid var(--a-d);border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(90% 120% at 100% 100%,rgba(255,138,61,.28),rgba(255,138,61,0) 60%),var(--card)}
+.res .big{font:800 54px/1 var(--fd);color:var(--a);text-shadow:var(--glow)}
+.res p{font-size:18px;margin-top:10px;color:#cfe0d7}
+.res .x{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:17px}
+.res .x b{font:800 24px var(--fd);color:var(--a2)}
+
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px}
+.price.hi{border-color:var(--a);background:radial-gradient(90% 120% at 100% 100%,rgba(31,232,198,.22),rgba(31,232,198,0) 60%),var(--card)}
+.price .t{font:700 12px var(--fd);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.price.hi .t{color:var(--a)}
+.price .v{font:800 40px/1.05 var(--fd);margin:14px 0 10px;white-space:nowrap}
+.price .v small{font-size:17px;color:var(--mut)}
+.price p{font-size:16px;color:var(--mut)}
+.safe{margin-top:26px;display:flex;gap:16px;align-items:center;border:1px dashed var(--a2);border-radius:16px;padding:16px 22px;font-size:17px}
+.safe .ico{font-size:30px}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;position:relative}
+.road .n{font:800 40px var(--fd);color:var(--a);text-shadow:var(--glow)}
+
+.end{text-align:center;align-items:center;isolation:isolate}
+.end>.bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(rgba(7,16,12,.72),rgba(7,16,12,.95)),url(photos-1.jpg) center/cover}
+.end .logo{width:200px;margin:0 auto 6px;animation:roar 4s ease-in-out infinite}
+.contact{margin-top:26px;font:800 22px var(--fd);text-transform:uppercase}
+.contact span{display:block;font:400 20px var(--fb);color:#cfe0d7;text-transform:none;margin-top:4px}
+
+@media screen and (max-width:860px){
+  html,body{font-size:16px}
+  nav{padding:10px 16px}nav .links{display:none}nav .btn{margin-left:auto}
+  .s{min-height:auto;padding:72px 16px 56px}
+  h1{font-size:30px}h2{font-size:24px}.lead{font-size:17px}
+  .hero,.duo,.calc,.vs,.faq,.c2,.c3,.c4,.prices,.road,.stats{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.stats b{font-size:32px}
+  .stage{height:430px;max-width:300px;margin:10px auto 0;width:100%}
+  .stage .phone{width:200px;right:10px}
+  .hero .logo{width:150px}
+  .phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:6px 16px 14px;gap:16px}
+  .ph{scroll-snap-align:center}
+  .duo .phones{margin-inline:-16px}
+  .strip,.marquee{margin-inline:-16px;padding-inline:16px}
+  .strip img{height:120px}.strip img:nth-child(n+4){display:none}
+  .admin{width:100%}
+  .res .big{font-size:40px}.price .v{font-size:32px}
+  .foot{position:static;margin-top:22px}.num{display:none}
+  #fab{display:inline-flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:20;justify-content:center;transform:translateY(140%);transition:transform .4s}
+  #fab.on{transform:none}
+  .end{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* PDF : une section = une page 1280 × 720, tout visible, pas d'animation ni d'ombre floue */
+@media print{
+  nav,#bar,#fab,.cover .cta,.calc .hint,.rain{display:none!important}
+  .s{width:1280px;height:720px;min-height:0;padding:58px 80px;break-after:page;justify-content:center}
+  .s:last-child{break-after:auto}
+  .foot{left:80px}
+  .cover{padding-top:58px}
+  .rv{opacity:1!important;transform:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important}
+  .cover>.bg{transform:none}
+  .lasers{transform:rotate(-6deg)}
+  .strip,.marquee{margin-inline:-80px;padding-inline:80px}
+  .marquee div{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav">
+  <span class="brand"><img src="photos-logo-ig.jpg" alt="">LA JUNGLE</span>
+  <div class="links"><a href="#demo">La démo</a><a href="#ventes">Ce qui se vend</a><a href="#calcul">Ce que ça rapporte</a><a href="#prix">Prix</a><a href="#faq">Questions</a></div>
+  <a class="btn sm" href="#contact">Rendez-vous</a>
+</nav>
+
+<!-- 1. Couverture -->
+<section class="s cover">
+  <div class="bg"></div><div class="lasers"></div><div class="led"></div><div class="rain" id="rain"></div>
+  <div class="hero">
+    <div>
+      <img class="logo" src="logo-lion.png" alt="La Jungle">
+      <div class="badge rv">Proposition · démo non officielle</div>
+      <h1 class="rv">L'app de <span class="sc neon">la Jungle</span>,<br>dans la poche de<br>votre public</h1>
+      <p class="lead rv">Soirées, billets, stories, jeu concours, merch, booking : toute La Jungle dans une app à vos couleurs. Gratuite pour votre public, simple pour vous.</p>
+      <div class="cta rv"><a class="btn" href="#demo">▶ Voir la démo</a><a class="btn ghost" href="#calcul">Ce que ça rapporte</a></div>
+      <div class="since rv">DJ's du Sud de la France · fêtes votives & clubs</div>
+    </div>
+    <div class="stage"><div class="phone lg"><img src="captures-home.jpg" alt="Accueil de l'app"></div></div>
+  </div>
+</section>
+
+<!-- 2. Leurs chiffres -->
+<section class="s">
+  <div class="k rv">La Jungle, aujourd'hui</div>
+  <h2 class="rv">Le Sud rugit, <span class="sc">la foule suit</span></h2>
+  <div class="stats">
+    <div class="rv"><b data-n="13.5" data-s=" k">13,5 k</b><span>abonnés Instagram @lajungle_dj</span></div>
+    <div class="rv"><b data-n="707">707</b><span>intéressés pour le 21.11 au Clos de Provence (Shotgun)</span></div>
+    <div class="rv"><b data-n="3">3</b><span>DJ's à l'affiche : Pierrick Menras, Jeremie C AKA, Thomas Cé</span></div>
+    <div class="rv"><b>LED</b><span>écrans géants et canons à confettis, l'été comme l'hiver</span></div>
+  </div>
+  <div class="strip rv"><img src="photos-1.jpg" alt=""><img src="photos-8.jpg" alt=""><img src="photos-3.jpg" alt=""><img src="photos-11.jpg" alt=""><img src="photos-12.jpg" alt=""><img src="photos-7.jpg" alt=""></div>
+  <div class="marquee rv" aria-label="La Jungle"><div id="mq"></div></div>
+  <div class="foot">Relevé sur Instagram @lajungle_dj et Shotgun le 27/11/2026.</div>
+  <div class="num"></div>
+</section>
+
+<!-- 3. Constat -->
+<section class="s">
+  <div class="k rv">Le constat</div>
+  <h2 class="rv">Votre public vous adore…<br><span class="sc">mais il est chez Instagram.</span></h2>
+  <div class="grid c3">
+    <div class="card rv"><span class="ico">📉</span><b>L'algorithme décide</b><p>13,5 k abonnés, mais chaque affiche et chaque story n'atteint que ceux qu'Instagram veut bien choisir.</p></div>
+    <div class="card rv"><span class="ico">🧩</span><b>Tout est éparpillé</b><p>Instagram pour l'affiche, Shotgun pour le billet, les messages privés pour le booking, le téléphone pour les comités des fêtes.</p></div>
+    <div class="card rv"><span class="ico">📇</span><b>Vos fans ne sont pas à vous</b><p>Ils appartiennent à Instagram et à Shotgun. Vous ne savez pas qui vous suit d'une fête votive à l'autre.</p></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 4. Solution -->
+<section class="s">
+  <div class="k rv">La solution</div>
+  <h2 class="rv">Votre app, <span class="sc">gratuite pour votre public</span></h2>
+  <div class="grid c4">
+    <div class="card rv"><span class="ico">🦁</span><b>La DA de la Jungle</b><p>Votre lion néon, les lasers, les écrans LED, les confettis.</p></div>
+    <div class="card rv"><span class="ico">📅</span><b>Soirées et billets</b><p>Affiches, line-up, compte à rebours, Shotgun en un clic.</p></div>
+    <div class="card rv"><span class="ico">📸</span><b>Stories en direct</b><p>Vos stories Instagram arrivent toutes seules dans l'app.</p></div>
+    <div class="card rv"><span class="ico">🔔</span><b>Notifications</b><p>Nouvelle date, last call : vos fans prévenus directement.</p></div>
+    <div class="card rv"><span class="ico">🎁</span><b>Jeu concours</b><p>2 places VIP comme pour le 21.11, +1 chance par pote invité.</p></div>
+    <div class="card rv"><span class="ico">💳</span><b>Carte de fidélité</b><p>10 tampons, des récompenses : ils reviennent pour les débloquer.</p></div>
+    <div class="card rv"><span class="ico">🎪</span><b>Booking</b><p>Fêtes votives, clubs, mariages : des demandes de devis complètes.</p></div>
+    <div class="card rv"><span class="ico">📱</span><b>Sans store</b><p>Un lien en bio ou un QR sur l'écran LED : elle s'ajoute à l'écran d'accueil.</p></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 5. Démo -->
+<section class="s" id="demo" style="text-align:center">
+  <div class="k rv" style="justify-content:center">Démo · réalisée pour La Jungle</div>
+  <h2 class="rv" style="margin:0 auto">Elle existe <span class="sc">déjà</span></h2>
+  <div class="phones">
+    <div class="ph rv"><div class="phone"><img src="captures-home.jpg" alt=""></div><span>Accueil</span></div>
+    <div class="ph rv"><div class="phone"><img src="captures-live.jpg" alt=""></div><span>Stories</span></div>
+    <div class="ph rv"><div class="phone"><img src="captures-events.jpg" alt=""></div><span>Soirées</span></div>
+    <div class="ph rv"><div class="phone"><img src="captures-concours.jpg" alt=""></div><span>Concours</span></div>
+    <div class="ph rv"><div class="phone"><img src="captures-jourj.jpg" alt=""></div><span>Jour J</span></div>
+  </div>
+  <div class="try rv"><img src="logo-lion.png" alt=""><span>On vous la montre sur votre téléphone en rendez-vous : elle s'essaie tout de suite, sans rien installer.</span></div>
+  <div class="num"></div>
+</section>
+
+<!-- 6. Stories et concours -->
+<section class="s">
+  <div class="duo">
+    <div>
+      <div class="k rv">Toujours vivante</div>
+      <h2 class="rv">Vos stories Instagram, <span class="sc">en direct</span></h2>
+      <ul class="ok">
+        <li class="rv"><b>Vous postez</b> votre story sur Instagram, comme d'habitude. Rien de plus à faire.</li>
+        <li class="rv"><b>L'app la récupère</b> toute seule et prévient votre public : notification, pastille.</li>
+        <li class="rv"><b>24 h puis elle disparaît</b>, comme sur Instagram. Photos et vidéos.</li>
+        <li class="rv"><b>Jeu concours</b> : 2 places VIP, +1 chance par pote invité. Chaque concours amène de nouveaux fans.</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div class="ph rv"><div class="phone"><img src="captures-live.jpg" alt=""></div><span>Stories</span></div>
+      <div class="ph rv"><div class="phone"><img src="captures-concours.jpg" alt=""></div><span>Concours</span></div>
+    </div>
+  </div>
+  <div class="foot">Version officielle : compte Instagram pro relié à Facebook, autorisation Meta donnée une seule fois. Concours de la démo fictif, sur le modèle du vrai jeu concours du 21.11.</div>
+  <div class="num"></div>
+</section>
+
+<!-- 7. Fidélité -->
+<section class="s">
+  <div class="duo">
+    <div>
+      <div class="k rv">Toute la saison</div>
+      <h2 class="rv">Une meute <span class="sc">qui revient</span></h2>
+      <div class="grid c2">
+        <div class="card rv"><span class="ico">💳</span><b>Carte Jungle</b><p>1 soirée = 1 tampon, scanné à l'entrée. Vestiaire, conso, entrée offerts.</p></div>
+        <div class="card rv"><span class="ico">🦁</span><b>Passeport</b><p>« J'y étais » : de Lionceau à Roi de la Jungle, soirée après soirée.</p></div>
+        <div class="card rv"><span class="ico">🤝</span><b>Parrainage</b><p>Un code JGL par membre : votre public recrute pour vous.</p></div>
+        <div class="card rv"><span class="ico">🖼️</span><b>Moments</b><p>Vos posts, vos « À la une », Summer 26 au même endroit.</p></div>
+      </div>
+    </div>
+    <div class="phones">
+      <div class="ph rv"><div class="phone"><img src="captures-moi.jpg" alt=""></div><span>Ma carte</span></div>
+      <div class="ph rv"><div class="phone"><img src="captures-moments.jpg" alt=""></div><span>Moments</span></div>
+    </div>
+  </div>
+  <div class="foot">Récompenses de la démo données à titre d'exemple : c'est vous qui les choisissez.</div>
+  <div class="num"></div>
+</section>
+
+<!-- 8. Ce qui se vend dans l'app -->
+<section class="s" id="ventes">
+  <div class="duo">
+    <div>
+      <div class="k rv">Ce qui se vend dans l'app</div>
+      <h2 class="rv" style="font-size:32px">Booking, merch, <span class="sc">tables VIP</span></h2>
+      <ul class="ok">
+        <li class="rv"><b>Booking</b> : fête votive, club, mariage, soirée d'entreprise. Le comité des fêtes envoie une demande complète en une minute.</li>
+        <li class="rv"><b>Merch 2026</b> : t-shirts, bobs, casquettes réservés dans l'app, récupérés en soirée.</li>
+        <li class="rv"><b>Tables VIP sur plan</b> : pour les soirées en club, le client choisit sa table et sa formule.</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div class="ph rv"><div class="phone"><img src="captures-priv.jpg" alt=""></div><span>Booking</span></div>
+      <div class="ph rv"><div class="phone"><img src="captures-shop.jpg" alt=""></div><span>Merch</span></div>
+      <div class="ph rv"><div class="phone"><img src="captures-vip.jpg" alt=""></div><span>Table VIP</span></div>
+    </div>
+  </div>
+  <div class="foot">Articles et prix du merch, plan de table et prix VIP de la démo fictifs.</div>
+  <div class="num"></div>
+</section>
+
+<!-- 9. Espace gérant -->
+<section class="s">
+  <div class="duo">
+    <div>
+      <div class="k rv">L'espace gérant</div>
+      <h2 class="rv">Vous gardez <span class="sc">la main</span></h2>
+      <ul class="ok">
+        <li class="rv">Une soirée, un line-up, un lien Shotgun ajoutés en 2 minutes</li>
+        <li class="rv">Les demandes de booking, de tables et de merch au même endroit</li>
+        <li class="rv">Une notification à tous, ou seulement aux fans d'un DJ</li>
+        <li class="rv">D'où vient votre public, les villes qui vous réclament</li>
+        <li class="rv">Depuis votre téléphone, sans technicien</li>
+      </ul>
+    </div>
+    <div class="admin rv">
+      <h4><img src="photos-logo-ig.jpg" alt="">Espace gérant</h4>
+      <div class="row"><div>Jungle Winter<em>Sam. 12 déc. · 21:00 → 03:00 · 15 €</em></div><span class="pill">Modifier</span></div>
+      <div class="row"><div>Booking · fête votive<em>Comité des fêtes · demande de devis</em></div><span class="pill">Répondre</span></div>
+      <div class="row"><div>Table V2 · 8 personnes<em>Jungle New Year · demande reçue</em></div><span class="pill">Répondre</span></div>
+      <div class="row"><div>Merch 2026<em>23 articles à remettre en soirée</em></div><span class="pill">Voir</span></div>
+      <div class="row"><div>Instagram<em>@lajungle_dj</em></div><span class="pill">Connecté ✓</span></div>
+      <div class="row"><div>Notification<em>« Last call Jungle Winter : 50 places 🦁 »</em></div><span class="pill r">Envoyer</span></div>
+    </div>
+  </div>
+  <div class="foot">Aperçu indicatif de l'espace gérant (soirée et demandes fictives).</div>
+  <div class="num"></div>
+</section>
+
+<!-- 10. Avant / après -->
+<section class="s">
+  <div class="k rv">La différence</div>
+  <h2 class="rv">Sans app, <span class="sc">avec votre app</span></h2>
+  <div class="vs">
+    <div class="card no rv"><h3>Aujourd'hui</h3><ul>
+      <li>Vos annonces dépendent de l'algorithme</li>
+      <li>« Dernières places » : poster, re-poster, sponsoriser</li>
+      <li>Le booking en messages privés et au téléphone</li>
+      <li>Aucune idée de qui vous suit de date en date</li></ul></div>
+    <div class="card yes rv"><h3>Avec l'app de la Jungle</h3><ul>
+      <li>Une notification touche directement vos fans</li>
+      <li>Vos last calls sans payer de pub</li>
+      <li>Booking, merch, tables : des demandes prêtes à traiter</li>
+      <li>Votre meute repérée et récompensée</li></ul></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 11. Calcul  ============ MODIFIER ICI (CALCUL : valeurs par défaut des curseurs) ============ -->
+<section class="s" id="calcul">
+  <div class="k rv">Ce que ça rapporte</div>
+  <h2 class="rv">Faites <span class="sc">le calcul</span></h2>
+  <div class="calc">
+    <div class="card rv" style="padding:26px 28px">
+      <div class="sl"><label for="cb">Billets vendus en plus par soirée <b id="vb">30</b></label><input type="range" id="cb" min="0" max="150" step="5" value="30"></div>
+      <div class="sl"><label for="cp">Prix moyen du billet <b id="vp">12 €</b></label><input type="range" id="cp" min="8" max="30" step="1" value="12"></div>
+      <div class="sl"><label for="cs">Soirées dans l'année <b id="vs">15</b></label><input type="range" id="cs" min="5" max="50" step="1" value="15"></div>
+      <p class="hint" style="font-size:14px;color:var(--mut)">Bougez les curseurs avec vos propres chiffres.</p>
+    </div>
+    <div class="res rv">
+      <div class="big" id="rt">5 400 €</div>
+      <p>de billetterie en plus sur l'année, grâce aux notifications et aux last calls.</p>
+      <div class="x">Une seule soirée paie <b id="rm">3,6</b> mois d'abonnement.<br>L'année rembourse <b id="rx">× 3,4</b> le coût de la 1re année.</div>
+    </div>
+  </div>
+  <div class="foot">Exemple avec des hypothèses prudentes, sans compter le booking, le merch ni les tables VIP. Coût 1re année : 380 € + 12 × 100 € = 1 580 € HT.</div>
+  <div class="num"></div>
+</section>
+
+<!-- 12. Prix  ============ MODIFIER ICI (PRIX) ============ -->
+<section class="s" id="prix">
+  <div class="k rv">Combien ça coûte</div>
+  <h2 class="rv">Simple et <span class="sc">sans surprise</span></h2>
+  <div class="prices">
+    <div class="price rv"><div class="t">Votre public</div><div class="v">0 €</div><p>Gratuite, sans compte à payer, sans store.</p></div>
+    <div class="price rv"><div class="t">Mise en place</div><div class="v">380 € <small>HT</small></div><p>Une seule fois : l'app à votre image, vos contenus, la connexion Instagram et Shotgun.</p></div>
+    <div class="price hi rv"><div class="t">Abonnement</div><div class="v">100 € <small>HT / mois</small></div><p>Hébergement, mises à jour, nouvelles options, assistance.</p></div>
+  </div>
+  <div class="safe rv"><span class="ico">🛡️</span><div><b>Zéro risque :</b> vous ne payez rien tant que l'app n'est pas réellement en ligne.</div></div>
+  <div class="num"></div>
+</section>
+
+<!-- 13. Questions -->
+<section class="s" id="faq">
+  <div class="k rv">Vos questions</div>
+  <h2 class="rv">Ce qu'on nous <span class="sc">demande souvent</span></h2>
+  <div class="faq">
+    <div class="card rv"><b>Et Shotgun ?</b><p>On le garde : l'app envoie vers votre billetterie Shotgun. Elle ajoute ce que Shotgun ne fait pas : votre marque, vos notifications, votre booking, votre merch.</p></div>
+    <div class="card rv"><b>Mon public va l'installer ?</b><p>Pas de store : un lien en bio ou un QR code sur l'écran LED pendant la soirée, et l'app s'ajoute à l'écran d'accueil.</p></div>
+    <div class="card rv"><b>Ça me prend du temps ?</b><p>Non : vos posts et stories Instagram arrivent tout seuls. Le reste se change en 2 minutes depuis l'espace gérant.</p></div>
+    <div class="card rv"><b>À qui sont les données ?</b><p>À vous. Elles sont traitées dans le respect du RGPD.</p></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 14. Démarrer -->
+<section class="s">
+  <div class="k rv">Pour démarrer</div>
+  <h2 class="rv">En ligne <span class="sc">en quelques semaines</span></h2>
+  <div class="road">
+    <div class="card rv"><div class="n">1</div><b>On se voit</b><p>1 heure à Montpellier pour parler de vos soirées.</p></div>
+    <div class="card rv"><div class="n">2</div><b>On finalise</b><p>La démo existe déjà : on l'ajuste avec vous.</p></div>
+    <div class="card rv"><div class="n">3</div><b>Instagram connecté</b><p>Une fois, par la méthode officielle de Meta.</p></div>
+    <div class="card rv"><div class="n">4</div><b>Lancement</b><p>Le QR sur l'écran LED à la prochaine soirée, et votre public est dedans.</p></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 15. Fin  ============ MODIFIER ICI (CONTACT) ============ -->
+<section class="s end" id="contact">
+  <div class="bg"></div><div class="lasers"></div>
+  <img class="logo" src="logo-lion.png" alt="La Jungle">
+  <h2 class="rv" style="margin:0 auto">Prenons <span class="sc neon">rendez-vous</span></h2>
+  <p class="lead rv" style="margin:16px auto 0">1 heure pour vous montrer l'app de La Jungle sur votre téléphone.</p>
+  <div class="rv" style="margin-top:28px"><a class="btn" href="mailto:azizbena@gmail.com?subject=App%20La%20Jungle">✉ Écrire à Aziz</a></div>
+  <div class="contact rv">Aziz Bena<span>azizbena@gmail.com</span></div>
+</section>
+
+<a class="btn" id="fab" href="#contact">Prendre rendez-vous</a>
+
+<script>
+// Confettis qui tombent sur la couverture
+document.getElementById('rain').innerHTML = Array.from({length: 40}, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#1fe8c6', '#ff8a3d', '#ffc24a', '#fff', '#59fff0'][i % 5]};--dx:${(i % 7 - 3) * 16}px;animation-duration:${6 + (i % 6)}s;animation-delay:-${(i * .41).toFixed(2)}s"></i>`).join('');
+
+// Défilé : les DJ's de l'affiche du 21/11 et l'univers de la Jungle
+const W = ['Pierrick Menras', 'Jeremie C AKA', 'Thomas Cé', 'Fêtes votives', 'Écrans LED', 'Confettis', 'Summer 26', 'Le Clos de Provence'];
+const mq = W.map(n => n + '<em>🦁</em>').join('');
+document.getElementById('mq').innerHTML = mq + mq;
+
+// Calcul (abonnement 100 €/mois, mise en place 380 € : MODIFIER ICI si les prix changent)
+const ABO = 100, SETUP = 380, eur = n => Math.round(n).toLocaleString('fr-FR') + ' €', dec = n => n.toLocaleString('fr-FR', {maximumFractionDigits: 1});
+const $ = id => document.getElementById(id);
+function calc() {
+  const b = +$('cb').value, p = +$('cp').value, s = +$('cs').value, tot = b * p * s;
+  $('vb').textContent = b; $('vp').textContent = p + ' €'; $('vs').textContent = s;
+  $('rt').textContent = eur(tot); $('rm').textContent = dec(b * p / ABO); $('rx').textContent = '× ' + dec(tot / (SETUP + 12 * ABO));
+}
+['cb', 'cp', 'cs'].forEach(id => $(id).addEventListener('input', calc)); calc();
+
+// Apparitions, compteurs, barre de progression (écran seulement : le PDF montre tout)
+const count = el => {
+  const n = +el.dataset.n, s = el.dataset.s || '', d = n % 1 ? 1 : 0, t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 1400), v = n * (1 - (1 - k) ** 3);
+    el.textContent = v.toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d}) + s; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+if (!matchMedia('print').matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+    e.target.classList.add('in'); e.target.querySelectorAll('[data-n]').forEach(count); io.unobserve(e.target); }), {threshold: .15});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+} else document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')));
+const onScroll = () => { const h = document.documentElement, y = h.scrollTop;
+  $('bar').style.width = y / (h.scrollHeight - innerHeight) * 100 + '%';
+  $('nav').classList.toggle('on', y > innerHeight * .6); $('fab').classList.toggle('on', y > innerHeight * .6 && y < h.scrollHeight - innerHeight * 1.6); };
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+</script>
+</body>
+</html>

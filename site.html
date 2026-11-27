@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07100c">
+<title>LA JUNGLE — DJ's du Sud de la France</title>
+<link rel="icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Même DA que l'app : lion néon cyan, halo rouge-orangé des affiches, feuillage sombre, lasers, LED, confettis */
+:root{--bg:#07100c;--card:#0d1b14;--line:#1f3a2d;--a:#1fe8c6;--a2:#ff8a3d;--or:#ffc24a;--txt:#eef6f1;--mut:#93ab9d;--fd:'Unbounded',Impact,sans-serif;--fb:'Poppins',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 var(--fb);overflow-x:hidden}
+h1,h2,h3,.u{font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.1}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.demo{background:#ffd400;color:#000;font-size:12px;font-weight:700;text-align:center;padding:5px}
+
+/* fond */
+#glow{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(110% 70% at 50% -10%,rgba(255,90,31,.42),rgba(255,59,36,.12) 35%,transparent 60%),linear-gradient(180deg,#0a1711,#07100c 60%)}
+.lasers{position:absolute;left:-60%;right:-60%;top:-10%;height:150%;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:.7;transform-origin:50% 0;
+ background:conic-gradient(from 180deg at 50% 0%,transparent 0 148deg,rgba(31,232,198,.38) 152deg,transparent 156deg 166deg,rgba(255,138,61,.32) 170deg,transparent 174deg 186deg,rgba(31,232,198,.38) 190deg,transparent 194deg 204deg,rgba(255,194,74,.28) 208deg,transparent 212deg);
+ animation:sweep 5s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.led{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.4;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);animation:scan 6s linear infinite}
+@keyframes scan{to{background-position:0 240px}}
+.rain{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.rain i{position:absolute;top:-14px;width:7px;height:11px;border-radius:1px;opacity:.9;animation:drift linear infinite}
+@keyframes drift{to{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
+#conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#conf i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--r))}}
+@keyframes roar{0%,100%{transform:scale(1);filter:drop-shadow(0 0 14px rgba(31,232,198,.55))}50%{transform:scale(1.04);filter:drop-shadow(0 0 36px rgba(31,232,198,1))}}
+@keyframes flick{0%{opacity:0}8%{opacity:1}12%{opacity:.15}16%{opacity:1}28%{opacity:.35}32%,100%{opacity:1}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:none}
+
+/* nav */
+header{position:sticky;top:0;z-index:30;background:rgba(7,16,12,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 22px;max-width:1120px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--a),0 0 14px rgba(31,232,198,.6);animation:roar 4s ease-in-out infinite}
+.logo b{font:800 16px var(--fd);letter-spacing:.04em}
+.menu{display:flex;gap:24px;font-size:14px;font-weight:500}
+.menu a{color:var(--mut);transition:color .2s}.menu a:hover{color:var(--a)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 13px var(--fd);text-transform:uppercase;letter-spacing:.06em;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;background:var(--a);color:#04211a;box-shadow:0 0 18px rgba(31,232,198,.5)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn.o{background:var(--a2);color:#2a0d00;box-shadow:0 0 18px rgba(255,138,61,.5)}
+.btn.ghost{background:transparent;border:1.5px solid var(--a);color:var(--txt);box-shadow:none}.btn.ghost::after{display:none}
+.bar .btn{padding:10px 16px;font-size:11px}
+@media(max-width:820px){.menu{display:none}}
+
+/* héro */
+.hero{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:40px 0 70px}
+.hero .bg{position:absolute;inset:0;z-index:-1;background:url(photos-1.jpg) center 30%/cover;opacity:.32;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
+.hero .in{position:relative;z-index:2}
+.hero .lion{width:min(300px,70vw);margin:0 auto;animation:flick 1.5s steps(1) .2s both,roar 4s ease-in-out 1.8s infinite}
+.hero h1{font-size:clamp(15px,2.6vw,22px);letter-spacing:.28em;color:var(--a);margin-top:10px;text-shadow:0 0 18px rgba(31,232,198,.6)}
+.hero p.k{color:var(--mut);margin-top:8px}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+.chip{font-size:13px;font-weight:600;background:rgba(31,232,198,.1);border:1px solid rgba(31,232,198,.32);border-radius:999px;padding:6px 14px}
+.chip.hot{background:rgba(255,138,61,.14);border-color:rgba(255,138,61,.45);color:#ffd9b0}
+.hb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cd{max-width:600px;margin:34px auto 0;background:linear-gradient(160deg,rgba(255,90,31,.16),rgba(13,27,20,.7));border:1.5px solid rgba(255,138,61,.4);border-radius:22px;padding:18px;backdrop-filter:blur(6px)}
+.cd .lab{font:700 11px var(--fd);letter-spacing:.2em;color:var(--a2)}
+.cd .nm{font:800 22px var(--fd);margin:4px 0 12px;text-transform:uppercase}
+.cd .num{display:flex;gap:10px}
+.cd .num div{flex:1;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 0}
+.cd .num b{display:block;font:800 30px var(--fd);color:#fff;text-shadow:0 0 14px rgba(31,232,198,.7)}
+.cd .num span{font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.cd .num b.flip{animation:flip .45s ease}
+@keyframes flip{from{transform:rotateX(90deg);opacity:.2}}
+
+/* défilé des DJ's */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:rgba(31,232,198,.05);padding:14px 0}
+.marq div{display:flex;gap:46px;width:max-content;animation:mq 22s linear infinite;font:800 22px var(--fd);text-transform:uppercase;white-space:nowrap}
+.marq span:nth-child(odd){color:var(--a);text-shadow:0 0 14px rgba(31,232,198,.6)}
+.marq span:nth-child(even){color:var(--a2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section.blk{padding:70px 0}
+.ey{font:700 12px var(--fd);letter-spacing:.2em;color:var(--a2);text-transform:uppercase}
+.h2{font-size:clamp(22px,4.6vw,44px);margin:8px 0 6px}
+.lead{color:#cfe0d7;max-width:640px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media(max-width:820px){.g3,.g2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}}
+.fic{display:inline-block;font:700 10px var(--fb);letter-spacing:.06em;background:rgba(255,194,74,.14);color:var(--or);border:1px solid rgba(255,194,74,.4);border-radius:999px;padding:2px 8px;vertical-align:middle;text-transform:none}
+.neon{border:1.5px solid var(--a);box-shadow:0 0 6px rgba(31,232,198,.9),0 0 18px rgba(31,232,198,.35),inset 0 0 10px rgba(31,232,198,.2);animation:buzz 7s infinite}
+.neon:nth-child(2n){animation-delay:2.3s}.neon:nth-child(3n){animation-delay:4.1s}
+@keyframes buzz{0%,93%,100%{box-shadow:0 0 6px rgba(31,232,198,.9),0 0 18px rgba(31,232,198,.35),inset 0 0 10px rgba(31,232,198,.2)}94%,96%{box-shadow:none;border-color:#0b3b33}95%{box-shadow:0 0 10px rgba(31,232,198,1),0 0 26px rgba(31,232,198,.6)}}
+
+.ev{background:var(--card);border-radius:20px;overflow:hidden;transition:transform .25s}
+.ev:hover{transform:translateY(-6px)}
+.ev .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.ev .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ev:hover .ph img{transform:scale(1.07)}
+.ev .dt{position:absolute;left:12px;top:12px;background:var(--a2);color:#2a0d00;border-radius:12px;padding:6px 12px;font:800 13px var(--fd);text-transform:uppercase}
+.ev .b{padding:16px 18px 20px}
+.ev h3{font-size:17px}
+.ev .m{color:var(--mut);font-size:14px;margin-top:4px}
+.ev .lu{color:var(--a);font-weight:600;font-size:14px;margin-top:8px}
+.ev .f{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px}
+.ev .p{font:800 18px var(--fd);color:var(--or)}
+.ev .f .btn{padding:10px 16px;font-size:11px}
+.real{position:absolute;right:12px;top:12px;font:700 10px var(--fb);letter-spacing:.08em;background:var(--a);color:#04211a;border-radius:999px;padding:3px 9px}
+.past{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.past img{width:150px;object-fit:cover}
+.past .b{padding:16px 16px 16px 0}
+
+.stat{background:linear-gradient(160deg,rgba(31,232,198,.1),rgba(13,27,20,.6));border:1px solid rgba(31,232,198,.22);border-radius:20px;padding:24px 10px;text-align:center}
+.stat b{display:block;font:800 clamp(26px,4vw,40px) var(--fd);color:#fff;text-shadow:0 0 16px rgba(31,232,198,.6)}
+.stat span{color:var(--mut);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:30px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(3,1fr)}}
+.grid a{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:10px;background:#000}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .5s}
+.grid a:hover img{transform:scale(1.08);filter:saturate(1.3)}
+.grid span{position:absolute;left:8px;right:8px;bottom:6px;font:700 10px var(--fb);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid .v{position:absolute;top:8px;right:8px;font-size:12px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative;overflow:hidden}
+.panel h3{font-size:18px;margin-bottom:8px}
+.panel p{color:#cfe0d7;font-size:15px}
+.inp{width:100%;padding:13px 14px;border-radius:12px;background:#0a1712;border:1px solid var(--line);color:#fff;margin-top:10px;font:15px var(--fb)}
+.ok{display:none;margin-top:12px;padding:14px;border-radius:14px;background:rgba(31,232,198,.1);border:1px solid rgba(31,232,198,.35);color:var(--a);font-weight:600;text-align:center}
+.prize{display:grid;grid-template-columns:300px 1fr;gap:0;padding:0}
+.prize img{width:100%;height:100%;object-fit:cover}
+.prize .b{padding:26px}
+@media(max-width:820px){.prize{grid-template-columns:1fr}.prize img{height:300px}}
+
+.phone{width:250px;margin:0 auto;border-radius:36px;padding:10px;background:#000;box-shadow:0 0 0 2px #1d2b24,0 30px 60px rgba(0,0,0,.6),0 0 40px rgba(31,232,198,.25);animation:float 6s ease-in-out infinite}
+.phone img{border-radius:28px}
+@keyframes float{50%{transform:translateY(-12px) rotate(1deg)}}
+.list{list-style:none;margin-top:10px}
+.list li{padding:9px 0;border-bottom:1px solid var(--line);color:#cfe0d7;font-size:15px}
+.list li:last-child{border:0}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:300px}
+.map iframe{width:100%;height:100%;min-height:300px;border:0;filter:invert(.9) hue-rotate(160deg) saturate(.6)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--mut);margin-top:6px}
+footer{border-top:1px solid var(--line);padding:40px 0 100px;text-align:center;color:var(--mut);font-size:13px}
+footer img{width:120px;margin:0 auto 10px}
+.mob{display:none}
+@media(max-width:820px){.mob{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}.mob .btn{flex:1;padding:13px 10px}}
+.cap .lasers,.cap .led,.cap .rain,.cap .lion,.cap .logo img,.cap .btn::after,.cap .marq div,.cap .phone,.cap .neon{animation:none}
+.cap .rv{opacity:1;transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div><div id="conf"></div>
+<div class="demo">Démo · maquette non officielle — d'après le compte public @lajungle_dj</div>
+<header><div class="bar">
+  <a class="logo" href="#top"><img src="photos-logo-ig.jpg" alt="La Jungle"><b>LA JUNGLE</b></a>
+  <nav class="menu"><a href="#soirees">Soirées</a><a href="#concept">Le concept</a><a href="#moments">Moments</a><a href="#concours">Concours</a><a href="#booking">Booking</a><a href="#app">L'app</a><a href="#infos">Infos</a></nav>
+  <a class="btn" href="https://shotgun.live/fr/festivals/samedi-21-novembre-la-jungle-clos-de-provence" target="_blank" rel="noopener">Billets</a>
+</div></header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="bg"></div><div class="lasers"></div><div class="led"></div><div class="rain" id="rain"></div>
+  <div class="wrap in">
+    <img class="lion" src="logo-lion.png" alt="La Jungle">
+    <h1>DJ's du Sud de la France</h1>
+    <p class="k">Concept musical · fêtes votives, clubs · musique, écrans LED, confettis</p>
+    <div class="tags"><span class="chip hot">🔥 Fêtes votives</span><span class="chip">Clubs</span><span class="chip">💡 Écrans LED</span><span class="chip">🎉 Confettis</span><span class="chip">☀️ Summer 26</span></div>
+    <div class="hb"><a class="btn" href="#soirees">Les prochaines soirées</a><a class="btn ghost" href="https://www.instagram.com/lajungle_dj/" target="_blank" rel="noopener">@lajungle_dj</a></div>
+    <div class="cd">
+      <div class="lab">Prochaine soirée dans <span class="fic">date démo</span></div>
+      <div class="nm" id="cd-nm"></div>
+      <div class="num" id="cd"></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<div class="wrap">
+  <section class="blk" id="soirees">
+    <span class="ey">« La Jungle is back ! 🌴 »</span>
+    <h2 class="h2">Prochaines soirées <span class="fic">dates démo</span></h2>
+    <p class="lead">Après une saison d'été incroyable, La Jungle revient en club. Dates, lieux et prix d'exemple pour la démo.</p>
+    <div class="g3" id="ev-next"></div>
+    <h2 class="h2" style="margin-top:56px;font-size:clamp(18px,3vw,28px)">Déjà vécues</h2>
+    <div class="g2" id="ev-past"></div>
+  </section>
+
+  <section class="blk" id="concept">
+    <span class="ey">Le concept</span>
+    <h2 class="h2">Le Sud rugit 🦁</h2>
+    <p class="lead">LA JUNGLE, c'est un concept musical né dans le Sud de la France : des DJ's, des écrans LED et des canons à confettis. L'été dans les fêtes votives, l'hiver en club, comme au Clos de Provence le 21 novembre.</p>
+    <div class="g4">
+      <div class="stat rv"><b data-n="13.5" data-s=" k" data-d="1">0</b><span>abonnés Instagram</span></div>
+      <div class="stat rv"><b data-n="707">0</b><span>intéressés le 21.11 (Shotgun)</span></div>
+      <div class="stat rv"><b>LED</b><span>écrans géants</span></div>
+      <div class="stat rv"><b>🎉</b><span>canons à confettis</span></div>
+    </div>
+  </section>
+
+  <section class="blk" id="moments">
+    <span class="ey">Instagram</span>
+    <h2 class="h2">Moments</h2>
+    <p class="lead">Les 12 dernières publications de @lajungle_dj. Touche une photo pour l'ouvrir sur Instagram.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="blk" id="concours">
+    <span class="ey">Jeu concours</span>
+    <h2 class="h2">2 places VIP à gagner</h2>
+    <div class="panel neon prize rv" style="margin-top:30px">
+      <img src="photos-6.jpg" alt="Affiche du jeu concours">
+      <div class="b">
+        <h3 id="ct-t"></h3>
+        <p id="ct-p"></p>
+        <input class="inp" id="ct-n" placeholder="Ton prénom">
+        <button class="btn" style="margin-top:14px;width:100%" onclick="contest()">Je participe</button>
+        <div class="ok" id="ct-ok">🦁 Tu es inscrit·e ! Tirage la veille à 18h (démo).</div>
+        <p style="font-size:12px;color:var(--mut);margin-top:10px">Concours d'exemple (démo), sur le modèle du vrai jeu concours « 2 places VIP » du 21.11. Rien n'est enregistré.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="booking">
+    <span class="ey">Booking</span>
+    <h2 class="h2">La Jungle débarque chez vous</h2>
+    <div class="g2">
+      <div class="panel rv">
+        <h3>Fête votive, club, mariage ?</h3>
+        <p>Les DJ's, les écrans LED et les canons à confettis, clé en main. Demande ton devis. <span class="fic">démo — rien n'est envoyé</span></p>
+        <select class="inp" id="b-type"><option>Fête votive / comité des fêtes</option><option>Club / discothèque</option><option>Mariage / anniversaire</option><option>Événement d'entreprise</option></select>
+        <input class="inp" id="b-date" type="date" aria-label="Date souhaitée">
+        <input class="inp" id="b-who" placeholder="Ton nom et ton téléphone">
+        <button class="btn o" style="margin-top:14px;width:100%" onclick="devis()">Demander un devis</button>
+        <div class="ok" id="b-ok">🦁 Demande reçue (démo). En vrai, elle arrive au collectif.</div>
+      </div>
+      <div class="panel rv" style="text-align:center">
+        <img src="photos-une-2.jpg" alt="Merch 2026" style="width:150px;height:150px;border-radius:50%;margin:0 auto 14px;box-shadow:0 0 0 3px var(--a),0 0 24px rgba(31,232,198,.5)">
+        <h3>Merch 2026</h3>
+        <p>Le merch annoncé en story à la une sur Instagram. Dans l'app : réservation et retrait en soirée. <span class="fic">articles démo</span></p>
+        <a class="btn ghost" style="margin-top:16px" href="https://www.instagram.com/lajungle_dj/" target="_blank" rel="noopener">Voir sur Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="app">
+    <span class="ey">L'application</span>
+    <h2 class="h2">Toute la Jungle dans ta poche</h2>
+    <div class="g2" style="align-items:center">
+      <div class="rv">
+        <ul class="list">
+          <li>📸 Les stories Instagram en direct, avec notification</li>
+          <li>🎟️ Billets, compte à rebours, ajout à l'agenda, liste d'attente</li>
+          <li>🦁 Carte de fidélité 10 tampons, parrainage, passeport « J'y étais »</li>
+          <li>🎁 Jeu concours, sondage, table VIP sur plan, guest list</li>
+          <li>🚌 Navette, météo, itinéraire, « retrouver ma bande »</li>
+          <li>👕 Merch, booking, espace gérant · 4 langues</li>
+        </ul>
+        <a class="btn" style="margin-top:20px" href="index.html">Ouvrir l'app (démo)</a>
+      </div>
+      <div class="phone rv"><img src="captures-home.jpg" alt="L'app La Jungle"></div>
+    </div>
+  </section>
+
+  <section class="blk" id="infos">
+    <span class="ey">Infos pratiques</span>
+    <h2 class="h2">Venir & nous suivre</h2>
+    <div class="g2">
+      <div class="panel rv">
+        <h3>Dernière soirée</h3>
+        <p>📍 Le Clos de Provence · Chemin des Lauzières, Montpellier<br>🕘 21:00 → 03:00 (samedi 21.11)</p>
+        <div id="faq" style="margin-top:12px"></div>
+        <p style="margin-top:14px">💬 <a href="https://ig.me/m/lajungle_dj" target="_blank" rel="noopener" style="color:var(--a)">Écrire sur Instagram</a> · 🎟️ <a href="https://shotgun.live/fr/festivals/samedi-21-novembre-la-jungle-clos-de-provence" target="_blank" rel="noopener" style="color:var(--a)">Shotgun</a></p>
+      </div>
+      <div class="map rv"><iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=3.80%2C43.57%2C3.96%2C43.65&layer=mapnik"></iframe></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <img src="logo-lion.png" alt="La Jungle">
+  Démo non officielle réalisée d'après le compte public <a href="https://www.instagram.com/lajungle_dj/" target="_blank" rel="noopener" style="color:var(--a)">@lajungle_dj</a>.<br>
+  Marqué <span class="fic">démo</span> = fictif (dates à venir, prix, concours, formulaires).
+</footer>
+<div class="mob"><a class="btn" href="#soirees">Billets</a><a class="btn o" href="#booking">Booking</a></div>
+
+<script>
+// Réel (relevé le 27/11/2026) : affiche du 21/11, posts Instagram. Dates à venir = démo (comme l'app).
+const SHOTGUN = 'https://shotgun.live/fr/festivals/samedi-21-novembre-la-jungle-clos-de-provence';
+const SOIREES = [
+  {nom: 'Jungle Winter', date: '2026-12-12T21:00', fin: '03:00', prix: '15 €', lineup: ['Pierrick Menras', 'Thomas Cé'], img: '7', desc: 'Écrans LED, lasers et confettis'},
+  {nom: 'Jungle New Year', date: '2026-12-31T22:00', fin: '05:00', prix: '25 €', lineup: ['Pierrick Menras', 'Jeremie C AKA', 'Thomas Cé'], img: '8', desc: 'Le réveillon sous les canons à confettis'},
+  {nom: 'Jungle Club', date: '2027-01-23T21:00', fin: '03:00', prix: '12 €', lineup: ['Jeremie C AKA'], img: '5', desc: 'Retour en club pour l\'hiver'},
+];
+const PASSEES = [
+  {nom: 'La Jungle @ Le Clos de Provence', when: 'Samedi 21 novembre · 21h → 03h', lineup: 'Pierrick Menras · Jeremie C AKA · Thomas Cé', note: '707 intéressé·e·s sur Shotgun', img: '9'},
+  {nom: 'Summer 26 · Scène open air', when: 'Été 2026 · fêtes votives', lineup: 'Collectif La Jungle', note: 'Une saison d\'été incroyable ☀️', img: '12'},
+];
+const POSTS = [['DgF-FkoCHxm', '23.11 · Le lion en LED'], ['Df94vX0siZd', '20.11 · La scène se monte', 'reel'], ['Df0Hn1CsHDx', '16.11 · Le Clos plein à craquer', 'reel'],
+  ['DfzMkRWsg62', '16.11 · Interview de la saison', 'reel'], ['DfpoQk3CG-O', '12.11 · Aux platines'], ['DfXsES0sFok', '05.11 · Jeu concours VIP'],
+  ['DfNdmrkjIPr', '01.11 · Ambiance Jungle'], ['DeuZsKWjECT', '20.10 · Pluie de confettis'], ['Dee-IMRMFaU', '14.10 · Affiche du 21.11'],
+  ['DecVtMpMJ9H', '13.10 · En route', 'reel'], ['DdHPFvXjGPO', '10.09 · Summer 26'], ['DcoXX--jDjz', '29.08 · Scène open air']];
+const FAQ = [['Âge minimum', 'Soirées réservées aux majeurs, pièce d\'identité physique demandée (pas de photo sur le téléphone).'], ['Billets', 'Sur Shotgun : le QR dans ton téléphone est scanné à l\'entrée.'], ['L\'été', 'La Jungle tourne dans les fêtes votives du Sud. L\'hiver, elle rugit en club.']];
+const $ = id => document.getElementById(id);
+const fmt = (d, o) => new Date(d).toLocaleDateString('fr-FR', o);
+const Q = new URLSearchParams(location.search);
+if (Q.has('cap')) document.body.classList.add('cap');
+
+$('ev-next').innerHTML = SOIREES.map(e => `<div class="ev neon rv"><div class="ph"><img src="photos-${e.img}.jpg" alt="" loading="lazy"><span class="dt">${fmt(e.date, {day: 'numeric', month: 'short'})}</span></div>
+  <div class="b"><h3>${e.nom}</h3><div class="m">${fmt(e.date, {weekday: 'long'})} · ${e.date.slice(11, 16)} → ${e.fin} · ${e.desc}</div><div class="lu">🎧 ${e.lineup.join(' · ')}</div>
+  <div class="f"><span class="p">${e.prix}</span><a class="btn" href="${SHOTGUN}" target="_blank" rel="noopener">Billets</a></div></div></div>`).join('');
+$('ev-past').innerHTML = PASSEES.map(e => `<div class="past rv" style="position:relative"><img src="photos-${e.img}.jpg" alt="" loading="lazy"><div class="b"><span class="real" style="position:static;display:inline-block;margin-bottom:8px">RÉEL</span>
+  <h3 style="font-size:15px">${e.nom}</h3><div style="color:var(--mut);font-size:14px;margin-top:4px">${e.when}</div><div style="color:var(--a);font-weight:600;font-size:14px;margin-top:6px">🎧 ${e.lineup}</div><div style="color:var(--mut);font-size:13px;margin-top:6px">${e.note}</div></div></div>`).join('');
+$('grid').innerHTML = POSTS.map(([c, t, k], i) => `<a class="rv" href="https://www.instagram.com/${k || 'p'}/${c}/" target="_blank" rel="noopener"><img src="photos-${i + 1}.jpg" alt="${t}" loading="lazy">${k ? '<span class="v">▶</span>' : ''}<span>${t}</span></a>`).join('');
+$('faq').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const DJS = ['Pierrick Menras', 'Jeremie C AKA', 'Thomas Cé', 'Écrans LED', 'Confettis', 'Fêtes votives'];
+$('marq').innerHTML = [...DJS, ...DJS].map(d => `<span>${d}</span><span>🦁</span>`).join('');
+$('rain').innerHTML = Array.from({length: 34}, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#1fe8c6', '#ff8a3d', '#ffc24a', '#fff', '#59fff0'][i % 5]};--dx:${(i % 7 - 3) * 16}px;animation-duration:${6 + (i % 6)}s;animation-delay:-${(i * .41).toFixed(2)}s"></i>`).join('');
+
+// Compte à rebours vers la prochaine date (démo)
+const NEXT = SOIREES.find(e => new Date(e.date) > new Date()) || SOIREES[SOIREES.length - 1];
+$('cd-nm').textContent = NEXT.nom + ' · ' + fmt(NEXT.date, {weekday: 'long', day: 'numeric', month: 'long'});
+function tick() {
+  const s = Math.max(0, (new Date(NEXT.date) - new Date()) / 1000);
+  $('cd').innerHTML = [[s / 86400, 'jours'], [s / 3600 % 24, 'heures'], [s / 60 % 60, 'min'], [s % 60, 'sec']].map(([v, l], k) => `<div><b class="${k === 3 && !Q.has('cap') ? 'flip' : ''}">${String(Math.floor(v)).padStart(2, '0')}</b><span>${l}</span></div>`).join('');
+}
+tick(); setInterval(tick, 1000);
+
+// Jeu concours (démo) : tirage la veille de la 1re date à plus de 3 jours, à 18h
+const CT = SOIREES.find(e => new Date(e.date) - new Date() > 3 * 864e5) || NEXT;
+$('ct-t').textContent = '2 places VIP pour ' + CT.nom;
+$('ct-p').textContent = fmt(CT.date, {weekday: 'long', day: 'numeric', month: 'long'}) + ' · ' + CT.lineup.join(' · ') + '. Tirage au sort le ' + fmt(new Date(new Date(CT.date) - 864e5), {day: 'numeric', month: 'long'}) + ' à 18h.';
+function contest() { if (!$('ct-n').value.trim()) return $('ct-n').focus(); $('ct-ok').style.display = 'block'; boom(70); }
+function devis() { if (!$('b-date').value) return $('b-date').focus(); $('b-ok').style.display = 'block'; boom(50); }
+
+// Confettis, apparitions au défilement, compteurs
+function boom(n = 40) {
+  if (Q.has('cap') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const C = ['#1fe8c6', '#ff8a3d', '#ffc24a', '#ffffff', '#59fff0', '#ff4d6d'];
+  for (let i = 0; i < n; i++) { const c = document.createElement('i'); c.style.cssText = `left:${Math.random() * 100}%;background:${C[i % 6]};--dx:${(Math.random() - .5) * 180}px;--r:${Math.random() * 900}deg;animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * .3}s`; $('conf').appendChild(c); setTimeout(() => c.remove(), 4500); }
+}
+function count(el) {
+  const n = +el.dataset.n, d = +(el.dataset.d || 0), sfx = el.dataset.s || '', t0 = performance.now();
+  const step = t => { const p = Math.min(1, (t - t0) / 1600), v = n * (1 - (1 - p) ** 3); el.textContent = v.toFixed(d).replace('.', ',') + sfx; if (p < 1) requestAnimationFrame(step); };
+  Q.has('cap') ? (el.textContent = n.toFixed(d).replace('.', ',') + sfx) : requestAnimationFrame(step);
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('vis'); e.target.querySelectorAll('[data-n]').forEach(count); io.unobserve(e.target); }), {threshold: .15});
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(el); });
+setTimeout(() => boom(60), 900);
+
+if (Q.has('test')) {
+  console.assert($('ev-next').children.length === 3 && $('ev-past').children.length === 2, 'soirées');
+  console.assert($('grid').children.length === 12, 'moments');
+  console.assert($('ct-t').textContent.startsWith('2 places VIP'), 'concours');
+  console.log('selftest ok');
+}
+</script>
+</body>
+</html>
